@@ -28,7 +28,11 @@
   }
 
   function defaultStorage() {
-    try { return global.localStorage || null; } catch (e) { return null; }
+    try {
+      return global.localStorage || null;
+    } catch (e) {
+      return null;
+    }
   }
 
   function getLang(storage) {
@@ -44,16 +48,22 @@
     if (!isKnownCode(code)) return;
     var store = storage || defaultStorage();
     if (store) {
-      try { store.setItem(STORAGE_KEY, code); } catch (e) {}
+      try { store.setItem(STORAGE_KEY, code); } catch (e) {
+        // Ignore storage failures (e.g. private browsing) — switcher still reloads.
+      }
     }
     if (typeof global.location !== 'undefined' && global.location.reload) {
       global.location.reload();
     }
   }
 
-  function t(key, lang) {
+  function t(key, lang, vars) {
     var entry = STRINGS[key] || {};
-    return entry[lang] || entry[DEFAULT_LANG] || '';
+    var template = entry[lang] || entry[DEFAULT_LANG] || '';
+    if (!vars) return template;
+    return template.replace(/\{(\w+)\}/g, function (match, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match;
+    });
   }
 
   function renderSwitcher(lang) {
