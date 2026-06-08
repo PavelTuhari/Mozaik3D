@@ -37,9 +37,11 @@
     return mesh;
   }
 
-  function mount(container, moleculeData) {
+  function mount(container, moleculeData, options) {
     if (typeof THREE === 'undefined') {
-      container.textContent = '3D-просмотрщик недоступен: библиотека Three.js не загрузилась (нужно подключение к интернету).';
+      var message = (options && options.unavailableMessage) ||
+        '3D-просмотрщик недоступен: библиотека Three.js не загрузилась (нужно подключение к интернету).';
+      container.textContent = message;
       return null;
     }
 
