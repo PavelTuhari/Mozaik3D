@@ -5,21 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Химия 10 класс — демо-книга</title>
   <link rel="stylesheet" href="lib/book-style.css">
+  <script src="lib/i18n.js"></script>
   <script src="lib/toc.js"></script>
 </head>
 <body>
+  <header class="book-header">
+    <div>
+      <h1 id="cover-title"></h1>
+      <p class="book-subtitle" id="cover-subtitle"></p>
+    </div>
+  </header>
   <main class="book-cover">
-    <h1>Химия. 10 класс</h1>
-    <p class="book-subtitle">Интерактивная демо-книга с 3D-моделями молекул и химическими формулами</p>
     <div id="toc-root"></div>
   </main>
   <script>
+    var COVER_TEXT = {
+      ru: {
+        title: 'Химия. 10 класс',
+        subtitle: 'Интерактивная демо-книга с 3D-моделями молекул и химическими формулами',
+        docTitle: 'Химия 10 класс — демо-книга'
+      },
+      ro: {
+        title: 'Chimie. Clasa a X-a',
+        subtitle: 'Carte demonstrativă interactivă cu modele 3D ale moleculelor și formule chimice',
+        docTitle: 'Chimie, clasa a X-a — carte demonstrativă'
+      },
+      en: {
+        title: 'Chemistry. Grade 10',
+        subtitle: 'An interactive demo textbook with 3D molecule models and chemical formulas',
+        docTitle: 'Chemistry, Grade 10 — demo textbook'
+      }
+    };
+
+    var lang = I18n.getLang();
+    var cover = COVER_TEXT[lang] || COVER_TEXT[I18n.DEFAULT_LANG];
+
+    document.documentElement.lang = lang;
+    document.title = cover.docTitle;
+    document.getElementById('cover-title').textContent = cover.title;
+    document.getElementById('cover-subtitle').textContent = cover.subtitle;
+
+    var header = document.querySelector('.book-header');
+    header.insertAdjacentHTML('beforeend', I18n.renderSwitcher(lang));
+    I18n.bindSwitcher(header);
+
+    function localizedTitle(titles) {
+      return titles[lang] || titles[I18n.DEFAULT_LANG];
+    }
+
     var root = document.getElementById('toc-root');
     root.innerHTML = BookToc.chapters.map(function (chapter) {
       var pages = chapter.pages.map(function (page) {
-        return '<li><a href="' + chapter.dir + '/' + page.file + '">' + page.title + '</a></li>';
+        return '<li><a href="' + chapter.dir + '/' + page.file + '">' + localizedTitle(page.titles) + '</a></li>';
       }).join('');
-      return '<section class="toc-chapter"><h2>' + chapter.title + '</h2>' +
+      return '<section class="toc-chapter"><h2>' + localizedTitle(chapter.titles) + '</h2>' +
              '<ul class="toc-pages">' + pages + '</ul></section>';
     }).join('');
   </script>
