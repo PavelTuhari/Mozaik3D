@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Химия 10 класс — демо-книга</title>
+  <link rel="stylesheet" href="lib/book-style.css">
+  <script src="lib/toc.js"></script>
+</head>
+<body>
+  <main class="book-cover">
+    <h1>Химия. 10 класс</h1>
+    <p class="book-subtitle">Интерактивная демо-книга с 3D-моделями молекул и химическими формулами</p>
+    <div id="toc-root"></div>
+  </main>
+  <script>
+    var root = document.getElementById('toc-root');
+    root.innerHTML = BookToc.chapters.map(function (chapter) {
+      var pages = chapter.pages.map(function (page) {
+        return '<li><a href="' + chapter.dir + '/' + page.file + '">' + page.title + '</a></li>';
+      }).join('');
+      return '<section class="toc-chapter"><h2>' + chapter.title + '</h2>' +
+             '<ul class="toc-pages">' + pages + '</ul></section>';
+    }).join('');
+  </script>
+</body>
+</html>
