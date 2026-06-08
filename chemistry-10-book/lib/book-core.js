@@ -82,6 +82,7 @@
     var nav = computeNav(context.toc, context.currentDir, context.currentFile);
     var lang = context.lang || I18n.DEFAULT_LANG;
 
+    document.documentElement.lang = lang;
     document.title = pageData.title + ' ' + I18n.t('titleSuffix', lang);
     root.innerHTML =
       '<div class="book-header"><h1 class="book-title">' + escapeHtml(pageData.title) + '</h1>' +
