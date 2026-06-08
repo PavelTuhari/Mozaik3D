@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Классификация углеводородов — Химия 10 класс</title>
+  <link rel="stylesheet" href="../lib/book-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../lib/formula.js"></script>
+  <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/book-core.js"></script>
+  <script src="../lib/toc.js"></script>
+  <script src="data/molecules.js"></script>
+</head>
+<body>
+  <main id="page-root" class="book-page"></main>
+  <script>
+    function getPageData() {
+      return {
+        title: 'Классификация углеводородов',
+        blocks: [
+          { type: 'heading', text: 'Что такое углеводороды' },
+          { type: 'text', text: 'Углеводороды — органические соединения, молекулы которых состоят только из атомов углерода и водорода. Это самый обширный класс органических веществ и основа нефти и природного газа.' },
+          { type: 'heading', text: 'Основные классы' },
+          { type: 'list', items: [
+            'Алканы (предельные углеводороды) — связи между атомами углерода только одинарные, общая формула CnH2n+2',
+            'Алкены — содержат одну двойную связь C=C, общая формула CnH2n',
+            'Алкины — содержат одну тройную связь C≡C, общая формула CnH2n-2',
+            'Арены (ароматические углеводороды) — содержат бензольное кольцо с особой системой связей'
+          ] },
+          { type: 'text', text: 'В следующих параграфах мы рассмотрим конкретных представителей каждого класса и увидим, как устроены их молекулы в пространстве — для этого на страницах книги встроена интерактивная 3D-модель, которую можно вращать и масштабировать мышью.' }
+        ]
+      };
+    }
+
+    BookCore.renderPage(getPageData(), {
+      root: document.getElementById('page-root'),
+      toc: BookToc,
+      currentDir: 'chapter-1-hydrocarbons',
+      currentFile: 'page-1-intro.html',
+      molecules: ChapterMolecules,
+      MoleculeViewer: window.MoleculeViewer
+    });
+  </script>
+</body>
+</html>

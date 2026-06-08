@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Этилен и бензол — Химия 10 класс</title>
+  <link rel="stylesheet" href="../lib/book-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../lib/formula.js"></script>
+  <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/book-core.js"></script>
+  <script src="../lib/toc.js"></script>
+  <script src="data/molecules.js"></script>
+</head>
+<body>
+  <main id="page-root" class="book-page"></main>
+  <script>
+    function getPageData() {
+      return {
+        title: 'Этилен и бензол',
+        blocks: [
+          { type: 'heading', text: 'Этилен C2H4' },
+          { type: 'text', text: 'Этилен — простейший алкен. Между двумя атомами углерода образуется двойная связь, а сама молекула — плоская: все шесть атомов лежат в одной плоскости.' },
+          { type: 'formula', label: 'Молекулярная формула', spec: 'C2H4' },
+          { type: 'molecule', key: 'ethylene', caption: 'Молекула этилена: плоское строение, двойная связь C=C между атомами углерода' },
+          { type: 'text', text: 'Двойная связь состоит из одной σ- и одной π-связи и делает молекулу более реакционноспособной, чем у алканов: этилен легко вступает в реакции присоединения, например, присоединяет бром или водород по месту разрыва π-связи.' },
+          { type: 'heading', text: 'Бензол C6H6' },
+          { type: 'text', text: 'Бензол — родоначальник ароматических углеводородов. Шесть атомов углерода образуют правильное шестиугольное кольцо, а химические связи между ними равноценны и занимают промежуточное положение между одинарными и двойными — π-электроны делокализованы по всему кольцу.' },
+          { type: 'formula', label: 'Молекулярная формула', spec: 'C6H6' },
+          { type: 'molecule', key: 'benzene', caption: 'Молекула бензола: плоское шестиугольное кольцо с делокализованными π-связями' },
+          { type: 'text', text: 'Из-за делокализации электронной плотности все связи C–C в кольце имеют одинаковую длину. На 3D-модели они показаны одинарными линиями для простоты, хотя в действительности это особый, ароматический тип связи — именно поэтому бензол гораздо устойчивее к реакциям присоединения, чем этилен.' }
+        ]
+      };
+    }
+
+    BookCore.renderPage(getPageData(), {
+      root: document.getElementById('page-root'),
+      toc: BookToc,
+      currentDir: 'chapter-1-hydrocarbons',
+      currentFile: 'page-3-ethylene-benzene.html',
+      molecules: ChapterMolecules,
+      MoleculeViewer: window.MoleculeViewer
+    });
+  </script>
+</body>
+</html>
