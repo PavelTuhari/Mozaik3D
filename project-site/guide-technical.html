@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техническое руководство</title>
+  <link rel="stylesheet" href="lib/site-style.css">
+  <script src="lib/site-i18n.js"></script>
+  <script src="lib/site-core.js"></script>
+</head>
+<body>
+  <div id="page-root"></div>
+  <script>
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Техническое руководство',
+        blocks: [
+          { type: 'heading', text: 'Архитектура учебника' },
+          { type: 'text', text: 'Каждый учебник — самодостаточная папка (например, chemistry-10-book/), которая открывается через index.html без сборки, без сервера и без внешних зависимостей на этапе разработки. Весь контент хранится как JSON-данные внутри JS-файлов.' },
+          { type: 'heading', text: 'Из чего состоит учебник' },
+          { type: 'list', items: [
+            'lib/book-core.js — движок: рендерит блоки страницы, строит навигацию по оглавлению',
+            'lib/molecule-viewer.js — 3D-просмотр молекул через Three.js (загружается с CDN)',
+            'lib/formula.js — рендер химических формул в HTML с подстрочными и надстрочными индексами',
+            'lib/i18n.js — управление языком, переключатель, строки интерфейса',
+            'lib/toc.js — таблица содержания с локализованными заголовками',
+            'lib/book-style.css — стили'
+          ] },
+          { type: 'heading', text: 'Контракт страницы' },
+          { type: 'text', text: 'Каждая страница объявляет переменную PAGE_CONTENT — словарь {ru, ro, en}, где каждый язык содержит {title, blocks}. Функция getPageData(lang) возвращает нужный вариант. Редактирование содержания = редактирование только JSON в PAGE_CONTENT, без изменения структуры HTML.' },
+          { type: 'heading', text: 'Типы блоков контента' },
+          { type: 'list', items: [
+            'heading — заголовок второго уровня',
+            'text — абзац текста',
+            'list — маркированный список (поле items: [...])',
+            'formula — химическая формула (поле spec: "C2H6O" или {segments:[...]})',
+            'molecule — 3D-модель молекулы (поля key: "methane", caption: "подпись")'
+          ] },
+          { type: 'heading', text: 'Как добавить новую главу' },
+          { type: 'list', items: [
+            '1. Создать папку chapter-N-name/ рядом с существующими главами',
+            '2. Добавить файл chapter-N-name/data/molecules.js с молекулярными данными (словарь {ключ: {atoms, bonds}})',
+            '3. Создать файлы page-1-*.html, page-2-*.html и т.д. по образцу существующих страниц',
+            '4. Зарегистрировать главу и её страницы в lib/toc.js (поля dir, titles {ru,ro,en}, pages с полями file и titles {ru,ro,en})'
+          ] },
+          { type: 'heading', text: 'Локализация' },
+          { type: 'text', text: 'Каждая страница определяет полный текст для всех трёх языков в PAGE_CONTENT. Переключатель языка сохраняет выбор в localStorage (ключ chem10-lang) и перезагружает страницу. I18n.t(key, lang) возвращает строки интерфейса (навигация, подписи).' },
+          { type: 'heading', text: 'Проверка' },
+          { type: 'text', text: 'Модульные тесты: node --test "chemistry-10-book/lib/*.test.js". Браузерная проверка: открыть index.html через локальный HTTP-сервер (python3 -m http.server 8080), пройти все страницы на трёх языках, убедиться в корректности 3D-моделей и формул.' }
+        ]
+      },
+      ro: {
+        title: 'Ghid tehnic',
+        blocks: [
+          { type: 'heading', text: 'Arhitectura manualului' },
+          { type: 'text', text: 'Fiecare manual este un dosar de sine stătător (de exemplu, chemistry-10-book/), care se deschide prin index.html fără compilare, fără server și fără dependențe externe în faza de dezvoltare. Tot conținutul este stocat ca date JSON în interiorul fișierelor JS.' },
+          { type: 'heading', text: 'Componentele manualului' },
+          { type: 'list', items: [
+            'lib/book-core.js — motor: randează blocurile paginii, construiește navigarea după cuprins',
+            'lib/molecule-viewer.js — vizualizare 3D a moleculelor prin Three.js (încărcat de pe CDN)',
+            'lib/formula.js — randarea formulelor chimice în HTML cu indici subscript și superscript',
+            'lib/i18n.js — gestionarea limbii, selector, șiruri de interfață',
+            'lib/toc.js — tabelul de cuprins cu titluri localizate',
+            'lib/book-style.css — stiluri'
+          ] },
+          { type: 'heading', text: 'Contractul paginii' },
+          { type: 'text', text: 'Fiecare pagină declară variabila PAGE_CONTENT — un dicționar {ru, ro, en}, unde fiecare limbă conține {title, blocks}. Funcția getPageData(lang) returnează varianta necesară. Editarea conținutului înseamnă doar editarea JSON-ului din PAGE_CONTENT, fără a modifica structura HTML.' },
+          { type: 'heading', text: 'Tipuri de blocuri de conținut' },
+          { type: 'list', items: [
+            'heading — titlu de nivel doi',
+            'text — paragraf de text',
+            'list — listă cu marcatori (câmpul items: [...])',
+            'formula — formulă chimică (câmpul spec: "C2H6O" sau {segments:[...]})',
+            'molecule — model 3D al moleculei (câmpurile key: "methane", caption: "legendă")'
+          ] },
+          { type: 'heading', text: 'Cum se adaugă un capitol nou' },
+          { type: 'list', items: [
+            '1. Creați dosarul chapter-N-name/ alături de capitolele existente',
+            '2. Adăugați fișierul chapter-N-name/data/molecules.js cu datele moleculare (dicționar {cheie: {atoms, bonds}})',
+            '3. Creați fișierele page-1-*.html, page-2-*.html etc. după modelul paginilor existente',
+            '4. Înregistrați capitolul și paginile sale în lib/toc.js (câmpurile dir, titles {ru,ro,en}, pages cu câmpurile file și titles {ru,ro,en})'
+          ] },
+          { type: 'heading', text: 'Localizare' },
+          { type: 'text', text: 'Fiecare pagină definește textul complet pentru toate cele trei limbi în PAGE_CONTENT. Selectorul de limbă salvează alegerea în localStorage (cheia chem10-lang) și reîncarcă pagina. I18n.t(key, lang) returnează șirurile de interfață (navigare, etichete).' },
+          { type: 'heading', text: 'Verificare' },
+          { type: 'text', text: 'Teste unitare: node --test "chemistry-10-book/lib/*.test.js". Verificare în browser: deschideți index.html printr-un server HTTP local (python3 -m http.server 8080), parcurgeți toate paginile în cele trei limbi, verificați corectitudinea modelelor 3D și a formulelor.' }
+        ]
+      },
+      en: {
+        title: 'Technical guide',
+        blocks: [
+          { type: 'heading', text: 'Textbook architecture' },
+          { type: 'text', text: 'Each textbook is a self-contained folder (e.g. chemistry-10-book/) that opens via index.html with no build step, no server, and no external dependencies during development. All content is stored as JSON data inside JS files.' },
+          { type: 'heading', text: 'What a textbook consists of' },
+          { type: 'list', items: [
+            'lib/book-core.js — engine: renders page blocks, builds navigation from the table of contents',
+            'lib/molecule-viewer.js — 3D molecule viewer using Three.js (loaded from CDN)',
+            'lib/formula.js — renders chemical formulas as HTML with subscript and superscript indices',
+            'lib/i18n.js — language state, switcher, UI strings',
+            'lib/toc.js — table of contents with localised titles',
+            'lib/book-style.css — styles'
+          ] },
+          { type: 'heading', text: 'Page contract' },
+          { type: 'text', text: 'Each page declares a PAGE_CONTENT variable — a dictionary {ru, ro, en} where each language entry contains {title, blocks}. The function getPageData(lang) returns the appropriate variant. Editing content means editing only the JSON in PAGE_CONTENT, without touching the HTML structure.' },
+          { type: 'heading', text: 'Content block types' },
+          { type: 'list', items: [
+            'heading — second-level heading',
+            'text — paragraph of text',
+            'list — bulleted list (items: [...] field)',
+            'formula — chemical formula (spec: "C2H6O" or {segments:[...]} field)',
+            'molecule — 3D molecule model (key: "methane", caption: "label" fields)'
+          ] },
+          { type: 'heading', text: 'How to add a new chapter' },
+          { type: 'list', items: [
+            '1. Create a folder chapter-N-name/ alongside the existing chapters',
+            '2. Add the file chapter-N-name/data/molecules.js with molecular data (dictionary {key: {atoms, bonds}})',
+            '3. Create files page-1-*.html, page-2-*.html, etc. following the pattern of existing pages',
+            '4. Register the chapter and its pages in lib/toc.js (fields: dir, titles {ru,ro,en}, pages with file and titles {ru,ro,en} fields)'
+          ] },
+          { type: 'heading', text: 'Localisation' },
+          { type: 'text', text: 'Each page defines the complete text for all three languages in PAGE_CONTENT. The language switcher saves the choice to localStorage (key chem10-lang) and reloads the page. I18n.t(key, lang) returns UI strings (navigation labels, captions).' },
+          { type: 'heading', text: 'Verification' },
+          { type: 'text', text: 'Unit tests: node --test "chemistry-10-book/lib/*.test.js". Browser check: open index.html via a local HTTP server (python3 -m http.server 8080), navigate all pages in all three languages, and verify 3D models and formulas render correctly.' }
+        ]
+      }
+    };
+
+    var lang = SiteI18n.getLang();
+    SiteCore.renderPage(PAGE_CONTENT[lang] || PAGE_CONTENT[SiteI18n.DEFAULT_LANG], {
+      root: document.getElementById('page-root'),
+      lang: lang,
+      currentPage: 'guide-technical'
+    });
+  </script>
+</body>
+</html>
