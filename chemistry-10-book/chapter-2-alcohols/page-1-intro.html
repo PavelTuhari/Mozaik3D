@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Функциональная группа –OH — Химия 10 класс</title>
+  <link rel="stylesheet" href="../lib/book-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../lib/formula.js"></script>
+  <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/book-core.js"></script>
+  <script src="../lib/toc.js"></script>
+  <script src="data/molecules.js"></script>
+</head>
+<body>
+  <main id="page-root" class="book-page"></main>
+  <script>
+    function getPageData() {
+      return {
+        title: 'Функциональная группа –OH',
+        blocks: [
+          { type: 'heading', text: 'Что такое спирты' },
+          { type: 'text', text: 'Спирты — органические соединения, в молекулах которых один или несколько атомов водорода углеводорода замещены на гидроксильную группу –OH. Именно эта группа определяет характерные химические свойства спиртов и называется функциональной группой.' },
+          { type: 'heading', text: 'Классификация' },
+          { type: 'list', items: [
+            'По числу групп –OH: одноатомные (одна группа) и многоатомные (несколько групп, например, этиленгликоль и глицерин)',
+            'По типу атома углерода, связанного с группой –OH: первичные, вторичные и третичные спирты',
+            'По строению углеводородного радикала: предельные, непредельные и ароматические спирты'
+          ] },
+          { type: 'text', text: 'Дальше мы подробно рассмотрим простейший предельный одноатомный спирт — этанол — и посмотрим, как расположена в его молекуле гидроксильная группа.' }
+        ]
+      };
+    }
+
+    BookCore.renderPage(getPageData(), {
+      root: document.getElementById('page-root'),
+      toc: BookToc,
+      currentDir: 'chapter-2-alcohols',
+      currentFile: 'page-1-intro.html',
+      molecules: ChapterMolecules,
+      MoleculeViewer: window.MoleculeViewer
+    });
+  </script>
+</body>
+</html>
