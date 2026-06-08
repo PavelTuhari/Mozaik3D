@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство школьника</title>
+  <link rel="stylesheet" href="lib/site-style.css">
+  <script src="lib/site-i18n.js"></script>
+  <script src="lib/site-core.js"></script>
+</head>
+<body>
+  <div id="page-root"></div>
+  <script>
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Руководство школьника',
+        blocks: [
+          { type: 'heading', text: 'Как переходить по учебнику' },
+          { type: 'text', text: 'Начни с главной страницы учебника (index.html) — там оглавление со всеми темами. Можно переходить по порядку кнопками «Назад» и «Далее» внизу каждой страницы, или вернуться в оглавление кнопкой «Оглавление».' },
+          { type: 'heading', text: 'Выбор языка' },
+          { type: 'text', text: 'В правом верхнем углу каждой страницы — переключатель языка RU · RO · EN. Нажми на нужный язык, страница перезагрузится на этом языке. Выбор сохраняется — при следующем открытии учебника он будет на том же языке.' },
+          { type: 'heading', text: 'Работа с 3D-моделью молекулы' },
+          { type: 'list', items: [
+            'Вращение: удерживай левую кнопку мыши и двигай мышь — модель вращается',
+            'Масштаб: прокручивай колесо мыши — приближение и отдаление',
+            'Цвета атомов: белый — водород (H), серый — углерод (C), красный — кислород (O), синий — азот (N)',
+            'Палочки между шарами — химические связи между атомами'
+          ] },
+          { type: 'heading', text: 'Как читать химические формулы' },
+          { type: 'list', items: [
+            'Маленькие цифры внизу (подстрочные) — количество атомов этого элемента: CH₄ означает один углерод и четыре водорода',
+            'Структурная формула CH₃-CH₂-OH показывает, как атомы соединены друг с другом в цепочку',
+            'Знак = (двойная связь) означает, что два атома углерода соединены двумя парами электронов'
+          ] },
+          { type: 'heading', text: 'Вопросы для самопроверки' },
+          { type: 'list', items: [
+            'Глава 1: Назови три класса углеводородов и их общие формулы.',
+            'Глава 1: Чем тетраэдрическая форма молекулы метана отличается от плоской формулы CH₄?',
+            'Глава 2: Что общего между всеми спиртами по строению?',
+            'Глава 2: Запиши структурную формулу этанола и объясни, что означает каждый фрагмент.'
+          ] }
+        ]
+      },
+      ro: {
+        title: 'Ghid pentru elevi',
+        blocks: [
+          { type: 'heading', text: 'Cum să navighezi în manual' },
+          { type: 'text', text: 'Începe cu pagina principală a manualului (index.html) — acolo se află cuprinsul cu toate temele. Poți parcurge paginile în ordine cu butoanele „Înapoi" și „Înainte" de la baza fiecărei pagini, sau reveni la cuprins cu butonul „Cuprins".' },
+          { type: 'heading', text: 'Alegerea limbii' },
+          { type: 'text', text: 'În colțul din dreapta sus al fiecărei pagini se află selectorul de limbă RU · RO · EN. Apasă pe limba dorită, pagina se va reîncărca în acea limbă. Alegerea se păstrează — la următoarea deschidere a manualului, acesta va fi în aceeași limbă.' },
+          { type: 'heading', text: 'Lucrul cu modelul 3D al moleculei' },
+          { type: 'list', items: [
+            'Rotire: ține apăsat butonul stâng al mouse-ului și mișcă mouse-ul — modelul se rotește',
+            'Zoom: rotește rotița mouse-ului — mărire și micșorare',
+            'Culorile atomilor: alb — hidrogen (H), gri — carbon (C), roșu — oxigen (O), albastru — azot (N)',
+            'Bețișoarele dintre sfere — legăturile chimice dintre atomi'
+          ] },
+          { type: 'heading', text: 'Cum să citești formulele chimice' },
+          { type: 'list', items: [
+            'Cifrele mici de jos (indici) — numărul de atomi ai acelui element: CH₄ înseamnă un carbon și patru hidrogeni',
+            'Formula structurală CH₃-CH₂-OH arată cum sunt uniți atomii unul de altul în lanț',
+            'Semnul = (legătură dublă) înseamnă că doi atomi de carbon sunt uniți prin două perechi de electroni'
+          ] },
+          { type: 'heading', text: 'Întrebări de autoevaluare' },
+          { type: 'list', items: [
+            'Capitolul 1: Numește trei clase de hidrocarburi și formulele lor generale.',
+            'Capitolul 1: Prin ce diferă forma tetraedrică a moleculei de metan de formula plană CH₄?',
+            'Capitolul 2: Ce au în comun toți alcoolii ca structură?',
+            'Capitolul 2: Scrie formula structurală a etanolului și explică ce înseamnă fiecare fragment.'
+          ] }
+        ]
+      },
+      en: {
+        title: "Student's guide",
+        blocks: [
+          { type: 'heading', text: 'How to navigate the textbook' },
+          { type: 'text', text: 'Start at the textbook home page (index.html) — the table of contents lists all topics. You can move through pages in order using the Previous and Next buttons at the bottom of each page, or return to the contents with the Contents button.' },
+          { type: 'heading', text: 'Choosing the language' },
+          { type: 'text', text: 'The language switcher RU · RO · EN is in the top-right corner of every page. Click the language you want and the page reloads in that language. Your choice is saved — the next time you open the textbook it will be in the same language.' },
+          { type: 'heading', text: 'Working with the 3D molecule model' },
+          { type: 'list', items: [
+            'Rotation: hold down the left mouse button and move the mouse — the model rotates',
+            'Zoom: scroll the mouse wheel — zoom in and out',
+            'Atom colours: white — hydrogen (H), grey — carbon (C), red — oxygen (O), blue — nitrogen (N)',
+            'The sticks between the spheres are chemical bonds between atoms'
+          ] },
+          { type: 'heading', text: 'How to read chemical formulas' },
+          { type: 'list', items: [
+            'Small subscript numbers — the count of atoms of that element: CH₄ means one carbon and four hydrogens',
+            'The structural formula CH₃–CH₂–OH shows how atoms are joined to each other in a chain',
+            'The = sign (double bond) means two carbon atoms are connected by two pairs of electrons'
+          ] },
+          { type: 'heading', text: 'Self-check questions' },
+          { type: 'list', items: [
+            'Chapter 1: Name three classes of hydrocarbons and their general formulas.',
+            'Chapter 1: How does the tetrahedral shape of a methane molecule differ from the flat formula CH₄?',
+            'Chapter 2: What do all alcohols have in common in terms of structure?',
+            'Chapter 2: Write the structural formula of ethanol and explain what each fragment means.'
+          ] }
+        ]
+      }
+    };
+
+    var lang = SiteI18n.getLang();
+    SiteCore.renderPage(PAGE_CONTENT[lang] || PAGE_CONTENT[SiteI18n.DEFAULT_LANG], {
+      root: document.getElementById('page-root'),
+      lang: lang,
+      currentPage: 'guide-student'
+    });
+  </script>
+</body>
+</html>
