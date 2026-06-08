@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="../lib/formula.js"></script>
   <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/i18n.js"></script>
   <script src="../lib/book-core.js"></script>
   <script src="../lib/toc.js"></script>
   <script src="data/molecules.js"></script>
@@ -16,8 +17,8 @@
 <body>
   <main id="page-root" class="book-page"></main>
   <script>
-    function getPageData() {
-      return {
+    var PAGE_CONTENT = {
+      ru: {
         title: 'Этилен и бензол',
         blocks: [
           { type: 'heading', text: 'Этилен C2H4' },
@@ -31,16 +32,52 @@
           { type: 'molecule', key: 'benzene', caption: 'Молекула бензола: плоское шестиугольное кольцо с делокализованными π-связями' },
           { type: 'text', text: 'Из-за делокализации электронной плотности все связи C–C в кольце имеют одинаковую длину. На 3D-модели они показаны одинарными линиями для простоты, хотя в действительности это особый, ароматический тип связи — именно поэтому бензол гораздо устойчивее к реакциям присоединения, чем этилен.' }
         ]
-      };
+      },
+      ro: {
+        title: 'Etilenă și benzen',
+        blocks: [
+          { type: 'heading', text: 'Etilena C2H4' },
+          { type: 'text', text: 'Etilena este cea mai simplă alchenă. Între cei doi atomi de carbon se formează o legătură dublă, iar molecula însăși este plană: toți cei șase atomi se află în același plan.' },
+          { type: 'formula', label: 'Formula moleculară', spec: 'C2H4' },
+          { type: 'molecule', key: 'ethylene', caption: 'Molecula de etilenă: structură plană, legătură dublă C=C între atomii de carbon' },
+          { type: 'text', text: 'Legătura dublă este formată dintr-o legătură σ și una π și face molecula mai reactivă decât cele ale alcanilor: etilena intră ușor în reacții de adiție, de exemplu adiționează brom sau hidrogen la locul ruperii legăturii π.' },
+          { type: 'heading', text: 'Benzenul C6H6' },
+          { type: 'text', text: 'Benzenul este capul de serie al hidrocarburilor aromatice. Șase atomi de carbon formează un inel hexagonal regulat, iar legăturile chimice dintre ei sunt echivalente și ocupă o poziție intermediară între legăturile simple și cele duble — electronii π sunt delocalizați pe tot inelul.' },
+          { type: 'formula', label: 'Formula moleculară', spec: 'C6H6' },
+          { type: 'molecule', key: 'benzene', caption: 'Molecula de benzen: inel hexagonal plan cu legături π delocalizate' },
+          { type: 'text', text: 'Din cauza delocalizării densității electronice, toate legăturile C–C din inel au aceeași lungime. În modelul 3D ele sunt arătate ca linii simple, pentru simplitate, deși în realitate este vorba despre un tip special de legătură, aromatică — tocmai de aceea benzenul este mult mai stabil la reacțiile de adiție decât etilena.' }
+        ]
+      },
+      en: {
+        title: 'Ethylene and benzene',
+        blocks: [
+          { type: 'heading', text: 'Ethylene C2H4' },
+          { type: 'text', text: 'Ethylene is the simplest alkene. A double bond forms between its two carbon atoms, and the molecule itself is flat: all six atoms lie in the same plane.' },
+          { type: 'formula', label: 'Molecular formula', spec: 'C2H4' },
+          { type: 'molecule', key: 'ethylene', caption: 'An ethylene molecule: planar structure, a C=C double bond between the carbon atoms' },
+          { type: 'text', text: 'The double bond consists of one σ-bond and one π-bond and makes the molecule more reactive than those of alkanes: ethylene readily undergoes addition reactions, for example adding bromine or hydrogen at the site where the π-bond breaks.' },
+          { type: 'heading', text: 'Benzene C6H6' },
+          { type: 'text', text: 'Benzene is the parent compound of the aromatic hydrocarbons. Six carbon atoms form a regular hexagonal ring, and the chemical bonds between them are equivalent and occupy an intermediate position between single and double bonds — the π-electrons are delocalised over the whole ring.' },
+          { type: 'formula', label: 'Molecular formula', spec: 'C6H6' },
+          { type: 'molecule', key: 'benzene', caption: 'A benzene molecule: a flat hexagonal ring with delocalised π-bonds' },
+          { type: 'text', text: 'Because the electron density is delocalised, all the C–C bonds in the ring have the same length. In the 3D model they are shown as single lines for simplicity, although in reality this is a special, aromatic type of bond — which is exactly why benzene is far more resistant to addition reactions than ethylene.' }
+        ]
+      }
+    };
+
+    function getPageData(lang) {
+      return PAGE_CONTENT[lang] || PAGE_CONTENT[I18n.DEFAULT_LANG];
     }
 
-    BookCore.renderPage(getPageData(), {
+    var lang = I18n.getLang();
+    BookCore.renderPage(getPageData(lang), {
       root: document.getElementById('page-root'),
       toc: BookToc,
       currentDir: 'chapter-1-hydrocarbons',
       currentFile: 'page-3-ethylene-benzene.html',
       molecules: ChapterMolecules,
-      MoleculeViewer: window.MoleculeViewer
+      MoleculeViewer: window.MoleculeViewer,
+      lang: lang
     });
   </script>
 </body>

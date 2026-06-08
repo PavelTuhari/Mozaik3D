@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="../lib/formula.js"></script>
   <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/i18n.js"></script>
   <script src="../lib/book-core.js"></script>
   <script src="../lib/toc.js"></script>
   <script src="data/molecules.js"></script>
@@ -16,8 +17,8 @@
 <body>
   <main id="page-root" class="book-page"></main>
   <script>
-    function getPageData() {
-      return {
+    var PAGE_CONTENT = {
+      ru: {
         title: 'Классификация углеводородов',
         blocks: [
           { type: 'heading', text: 'Что такое углеводороды' },
@@ -31,16 +32,52 @@
           ] },
           { type: 'text', text: 'В следующих параграфах мы рассмотрим конкретных представителей каждого класса и увидим, как устроены их молекулы в пространстве — для этого на страницах книги встроена интерактивная 3D-модель, которую можно вращать и масштабировать мышью.' }
         ]
-      };
+      },
+      ro: {
+        title: 'Clasificarea hidrocarburilor',
+        blocks: [
+          { type: 'heading', text: 'Ce sunt hidrocarburile' },
+          { type: 'text', text: 'Hidrocarburile sunt compuși organici ale căror molecule sunt formate numai din atomi de carbon și hidrogen. Acestea reprezintă cea mai extinsă clasă de substanțe organice și stau la baza petrolului și gazelor naturale.' },
+          { type: 'heading', text: 'Clasele principale' },
+          { type: 'list', items: [
+            'Alcani (hidrocarburi saturate) — legături simple între atomii de carbon, formula generală CnH2n+2',
+            'Alchene — conțin o legătură dublă C=C, formula generală CnH2n',
+            'Alchine — conțin o legătură triplă C≡C, formula generală CnH2n-2',
+            'Arene (hidrocarburi aromatice) — conțin un inel benzenic cu un sistem special de legături'
+          ] },
+          { type: 'text', text: 'În paragrafele următoare vom analiza reprezentanți concreți ai fiecărei clase și vom vedea cum sunt structurate moleculele lor în spațiu — pentru aceasta, paginile cărții includ un model 3D interactiv, care poate fi rotit și scalat cu mouse-ul.' }
+        ]
+      },
+      en: {
+        title: 'Classification of hydrocarbons',
+        blocks: [
+          { type: 'heading', text: 'What hydrocarbons are' },
+          { type: 'text', text: 'Hydrocarbons are organic compounds whose molecules consist only of carbon and hydrogen atoms. They form the largest class of organic substances and the basis of petroleum and natural gas.' },
+          { type: 'heading', text: 'Main classes' },
+          { type: 'list', items: [
+            'Alkanes (saturated hydrocarbons) — only single bonds between carbon atoms, general formula CnH2n+2',
+            'Alkenes — contain one C=C double bond, general formula CnH2n',
+            'Alkynes — contain one C≡C triple bond, general formula CnH2n-2',
+            'Arenes (aromatic hydrocarbons) — contain a benzene ring with a special bonding system'
+          ] },
+          { type: 'text', text: 'In the following sections we will look at specific representatives of each class and see how their molecules are arranged in space — to help with that, the pages of the book include an interactive 3D model that can be rotated and scaled with the mouse.' }
+        ]
+      }
+    };
+
+    function getPageData(lang) {
+      return PAGE_CONTENT[lang] || PAGE_CONTENT[I18n.DEFAULT_LANG];
     }
 
-    BookCore.renderPage(getPageData(), {
+    var lang = I18n.getLang();
+    BookCore.renderPage(getPageData(lang), {
       root: document.getElementById('page-root'),
       toc: BookToc,
       currentDir: 'chapter-1-hydrocarbons',
       currentFile: 'page-1-intro.html',
       molecules: ChapterMolecules,
-      MoleculeViewer: window.MoleculeViewer
+      MoleculeViewer: window.MoleculeViewer,
+      lang: lang
     });
   </script>
 </body>
