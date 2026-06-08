@@ -1,0 +1,96 @@
+(function (global) {
+  var STORAGE_KEY = 'school-site-lang';
+  var DEFAULT_LANG = 'ru';
+
+  var LANGUAGES = [
+    { code: 'ru', label: 'RU' },
+    { code: 'ro', label: 'RO' },
+    { code: 'en', label: 'EN' }
+  ];
+
+  var STRINGS = {
+    titleSuffix: {
+      ru: '— Открытые 3D-учебники',
+      ro: '— Manuale 3D deschise',
+      en: '— Open 3D Textbooks'
+    },
+    disclaimerShort: {
+      ru: 'Демо-концепт: организации в сценарии — иллюстрация, не реальное партнёрство.',
+      ro: 'Proiect-concept demonstrativ: organizațiile din scenariu sunt ilustrative, nu un parteneriat real.',
+      en: 'Demo concept project: the organisations in this scenario are illustrative, not a real partnership.'
+    }
+  };
+
+  var KNOWN_CODES = LANGUAGES.map(function (lang) { return lang.code; });
+
+  function isKnownCode(code) {
+    return KNOWN_CODES.indexOf(code) !== -1;
+  }
+
+  function defaultStorage() {
+    try { return global.localStorage || null; } catch (e) { return null; }
+  }
+
+  function getLang(storage) {
+    var store = storage || defaultStorage();
+    if (!store) return DEFAULT_LANG;
+    try {
+      var stored = store.getItem(STORAGE_KEY);
+      return isKnownCode(stored) ? stored : DEFAULT_LANG;
+    } catch (e) { return DEFAULT_LANG; }
+  }
+
+  function setLang(code, storage) {
+    if (!isKnownCode(code)) return;
+    var store = storage || defaultStorage();
+    if (store) {
+      try { store.setItem(STORAGE_KEY, code); } catch (e) {}
+    }
+    if (typeof global.location !== 'undefined' && global.location.reload) {
+      global.location.reload();
+    }
+  }
+
+  function t(key, lang) {
+    var entry = STRINGS[key] || {};
+    return entry[lang] || entry[DEFAULT_LANG] || '';
+  }
+
+  function renderSwitcher(lang) {
+    var links = LANGUAGES.map(function (entry) {
+      if (entry.code === lang) {
+        return '<span class="lang-link lang-active">' + entry.label + '</span>';
+      }
+      return '<a href="#" class="lang-link" data-lang="' + entry.code + '">' + entry.label + '</a>';
+    });
+    return '<nav class="lang-switcher">' + links.join('<span class="lang-sep"> · </span>') + '</nav>';
+  }
+
+  function bindSwitcher(root, storage) {
+    var links = root.querySelectorAll('[data-lang]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (event) {
+        event.preventDefault();
+        setLang(event.target.getAttribute('data-lang'), storage);
+      });
+    }
+  }
+
+  var SiteI18n = {
+    LANGUAGES: LANGUAGES,
+    DEFAULT_LANG: DEFAULT_LANG,
+    STORAGE_KEY: STORAGE_KEY,
+    STRINGS: STRINGS,
+    getLang: getLang,
+    setLang: setLang,
+    t: t,
+    renderSwitcher: renderSwitcher,
+    bindSwitcher: bindSwitcher
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = SiteI18n;
+  } else {
+    global.SiteI18n = SiteI18n;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
