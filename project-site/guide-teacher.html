@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство преподавателя</title>
+  <link rel="stylesheet" href="lib/site-style.css">
+  <script src="lib/site-i18n.js"></script>
+  <script src="lib/site-core.js"></script>
+</head>
+<body>
+  <div id="page-root"></div>
+  <script>
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Руководство преподавателя',
+        blocks: [
+          { type: 'heading', text: 'Навигация по учебнику' },
+          { type: 'text', text: 'Учебник открывается через index.html — там расположено оглавление со ссылками на все страницы. На каждой странице — кнопки «Назад», «Оглавление» и «Далее». Переключатель языка (RU · RO · EN) — в правом верхнем углу каждой страницы; выбор сохраняется между страницами.' },
+          { type: 'heading', text: 'Работа с 3D-моделями молекул на уроке' },
+          { type: 'list', items: [
+            'Спроецируйте страницу на экран или интерактивную доску',
+            'Вращайте модель молекулы перетаскиванием мыши — покажите ученикам пространственную геометрию (тетраэдр метана, плоское кольцо бензола)',
+            'Масштабируйте колесом мыши',
+            'Если интернет недоступен, библиотека 3D не загрузится — учебник останется читаемым, вместо модели появится понятное сообщение'
+          ] },
+          { type: 'heading', text: 'Содержание курса' },
+          { type: 'list', items: [
+            'Глава 1. Углеводороды: классификация (алканы, алкены, алкины, арены), строение метана (3D), двойная связь и ароматическое кольцо (этилен, бензол, 3D)',
+            'Глава 2. Спирты: функциональная группа –OH, классификация спиртов, строение этанола (3D, структурная формула CH₃-CH₂-OH)'
+          ] },
+          { type: 'heading', text: 'Идеи для обсуждения в классе' },
+          { type: 'list', items: [
+            'Чем алканы отличаются от алкенов по строению и химическим свойствам?',
+            'Почему структуру бензола изображают шестиугольником с кольцом, а не с чередующимися двойными связями?',
+            'Что означает гидроксильная группа –OH для физических свойств спиртов (растворимость в воде, температура кипения)?',
+            'Как пространственная форма молекулы связана с её свойствами? (Пример: тетраэдрическая форма метана.)'
+          ] },
+          { type: 'heading', text: 'Технические требования' },
+          { type: 'text', text: 'Современный браузер (Chrome, Firefox, Edge, Safari). Подключение к интернету при первой загрузке страницы с 3D-моделью (для загрузки библиотеки Three.js с CDN). При последующих посещениях библиотека обычно берётся из кэша браузера. В оффлайн-режиме учебник остаётся полностью функциональным, за исключением 3D-просмотра.' }
+        ]
+      },
+      ro: {
+        title: 'Ghid pentru profesori',
+        blocks: [
+          { type: 'heading', text: 'Navigarea în manual' },
+          { type: 'text', text: 'Manualul se deschide prin index.html — acolo se află cuprinsul cu linkuri către toate paginile. Pe fiecare pagină există butoanele „Înapoi", „Cuprins" și „Înainte". Selectorul de limbă (RU · RO · EN) se află în colțul din dreapta sus al fiecărei pagini; alegerea se păstrează între pagini.' },
+          { type: 'heading', text: 'Lucrul cu modelele 3D ale moleculelor la lecție' },
+          { type: 'list', items: [
+            'Proiectați pagina pe ecran sau tablă interactivă',
+            'Rotiți modelul moleculei prin tragere cu mouse-ul — arătați elevilor geometria spațială (tetraedrul metanului, inelul plan al benzenului)',
+            'Măriți/micșorați cu rotița mouse-ului',
+            'Dacă internetul nu este disponibil, biblioteca 3D nu se va încărca — manualul rămâne lizibil, iar în locul modelului apare un mesaj informativ'
+          ] },
+          { type: 'heading', text: 'Conținutul cursului' },
+          { type: 'list', items: [
+            'Capitolul 1. Hidrocarburi: clasificare (alcani, alchene, alchine, arene), structura metanului (3D), legătura dublă și inelul aromatic (etilenă, benzen, 3D)',
+            'Capitolul 2. Alcooli: grupa funcțională –OH, clasificarea alcoolilor, structura etanolului (3D, formula structurală CH₃-CH₂-OH)'
+          ] },
+          { type: 'heading', text: 'Idei de discuție în clasă' },
+          { type: 'list', items: [
+            'Prin ce diferă alcanii de alchene ca structură și proprietăți chimice?',
+            'De ce structura benzenului este reprezentată printr-un hexagon cu inel, și nu cu legături duble alternante?',
+            'Ce semnifică grupa hidroxil –OH pentru proprietățile fizice ale alcoolilor (solubilitate în apă, punct de fierbere)?',
+            'Cum este legată forma spațială a moleculei de proprietățile sale? (Exemplu: forma tetraedrică a metanului.)'
+          ] },
+          { type: 'heading', text: 'Cerințe tehnice' },
+          { type: 'text', text: 'Browser modern (Chrome, Firefox, Edge, Safari). Conexiune la internet la prima încărcare a paginii cu model 3D (pentru descărcarea bibliotecii Three.js de pe CDN). La vizitele ulterioare, biblioteca este de obicei preluată din cache-ul browserului. În modul offline, manualul rămâne complet funcțional, cu excepția vizualizării 3D.' }
+        ]
+      },
+      en: {
+        title: "Teacher's guide",
+        blocks: [
+          { type: 'heading', text: 'Navigating the textbook' },
+          { type: 'text', text: 'The textbook opens at index.html, which contains the table of contents with links to all pages. Each page has Previous, Contents and Next buttons. The language switcher (RU · RO · EN) is in the top-right corner of every page; the selection is remembered across pages.' },
+          { type: 'heading', text: 'Using 3D molecule models in class' },
+          { type: 'list', items: [
+            'Project the page onto a screen or interactive whiteboard',
+            'Rotate the molecule model by dragging with the mouse — show students the spatial geometry (methane tetrahedron, flat benzene ring)',
+            'Zoom in and out with the mouse wheel',
+            "If no internet is available, the 3D library won't load — the textbook remains readable and a clear message appears in place of the model"
+          ] },
+          { type: 'heading', text: 'Course content' },
+          { type: 'list', items: [
+            'Chapter 1. Hydrocarbons: classification (alkanes, alkenes, alkynes, arenes), methane structure (3D), double bond and aromatic ring (ethylene, benzene, 3D)',
+            'Chapter 2. Alcohols: the –OH functional group, classification of alcohols, ethanol structure (3D, structural formula CH₃–CH₂–OH)'
+          ] },
+          { type: 'heading', text: 'Ideas for classroom discussion' },
+          { type: 'list', items: [
+            'How do alkanes differ from alkenes in structure and chemical properties?',
+            'Why is benzene drawn as a hexagon with a ring, rather than with alternating double bonds?',
+            'What does the hydroxyl group –OH mean for the physical properties of alcohols (solubility in water, boiling point)?',
+            'How is the spatial shape of a molecule related to its properties? (Example: the tetrahedral shape of methane.)'
+          ] },
+          { type: 'heading', text: 'Technical requirements' },
+          { type: 'text', text: 'A modern browser (Chrome, Firefox, Edge, Safari). An internet connection on the first load of a page with a 3D model (to load the Three.js library from CDN). On subsequent visits the library is usually served from the browser cache. In offline mode the textbook remains fully functional except for 3D viewing.' }
+        ]
+      }
+    };
+
+    var lang = SiteI18n.getLang();
+    SiteCore.renderPage(PAGE_CONTENT[lang] || PAGE_CONTENT[SiteI18n.DEFAULT_LANG], {
+      root: document.getElementById('page-root'),
+      lang: lang,
+      currentPage: 'guide-teacher'
+    });
+  </script>
+</body>
+</html>
