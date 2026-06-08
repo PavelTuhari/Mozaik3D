@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Открытые 3D-учебники</title>
+  <link rel="stylesheet" href="lib/site-style.css">
+  <script src="lib/site-i18n.js"></script>
+  <script src="lib/site-core.js"></script>
+</head>
+<body>
+  <div id="page-root"></div>
+  <script>
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Открытые 3D-учебники',
+        blocks: [
+          { type: 'note', text: 'Это демонстрационный проект-концепт. Названия организаций и сценарий сотрудничества используются как иллюстрация возможной модели и не означают существования реального партнёрства или официальной программы.' },
+          { type: 'heading', text: 'Идея проекта' },
+          { type: 'text', text: 'Группа лицеев и гимназий совместно создаёт и использует открытые интерактивные учебники: текст, 3D-модели молекул и химические формулы — на чистом HTML/CSS/JS, без проприетарных форматов и специального программного обеспечения.' },
+          { type: 'heading', text: 'Участники сценария' },
+          { type: 'list', items: [
+            'Группа школ — авторы и тестировщики содержания учебников',
+            'Министерство просвещения — условный методический куратор и ориентир стандартов',
+            'Tekwill Academy — условный партнёр по цифровым компетенциям и наставничеству для школьных команд разработки'
+          ] },
+          { type: 'heading', text: 'Демо-учебник' },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Химия. 10 класс', description: 'Интерактивный учебник с 3D-моделями молекул и химическими формулами — глава 1 (углеводороды) и глава 2 (спирты). Доступен на трёх языках: RU / RO / EN.' },
+          { type: 'heading', text: 'Руководства' },
+          { type: 'link-card', href: 'guide-technical.html', title: 'Техническое руководство', description: 'Как создавать и редактировать книги: архитектура, типы блоков, добавление глав, локализация.' },
+          { type: 'link-card', href: 'guide-teacher.html', title: 'Руководство преподавателя', description: 'Как использовать учебник на уроке: работа с 3D-моделями, переключение языков, идеи для обсуждения.' },
+          { type: 'link-card', href: 'guide-student.html', title: 'Руководство школьника', description: 'Как самостоятельно работать с учебником: навигация, 3D-модели, формулы, вопросы для самопроверки.' }
+        ]
+      },
+      ro: {
+        title: 'Manuale 3D deschise',
+        blocks: [
+          { type: 'note', text: 'Acesta este un proiect-concept demonstrativ. Denumirile organizațiilor și scenariul de colaborare sunt utilizate ca ilustrare a unui model posibil și nu implică existența unui parteneriat real sau a unui program oficial.' },
+          { type: 'heading', text: 'Ideea proiectului' },
+          { type: 'text', text: 'Un grup de licee și gimnazii creează și utilizează în comun manuale interactive deschise: text, modele 3D ale moleculelor și formule chimice — în HTML/CSS/JS simplu, fără formate proprietare sau software specializat.' },
+          { type: 'heading', text: 'Participanții scenariului' },
+          { type: 'list', items: [
+            'Grupul de școli — autori și testeri ai conținutului manualelor',
+            'Ministerul Educației — curator metodologic ipotetic și referință pentru standarde',
+            'Tekwill Academy — partener ipotetic pentru competențe digitale și mentorat pentru echipele școlare de dezvoltare'
+          ] },
+          { type: 'heading', text: 'Manual demonstrativ' },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Chimie. Clasa a X-a', description: 'Manual interactiv cu modele 3D ale moleculelor și formule chimice — capitolul 1 (hidrocarburi) și capitolul 2 (alcooli). Disponibil în trei limbi: RU / RO / EN.' },
+          { type: 'heading', text: 'Ghiduri' },
+          { type: 'link-card', href: 'guide-technical.html', title: 'Ghid tehnic', description: 'Cum să creezi și să editezi manuale: arhitectură, tipuri de blocuri, adăugarea capitolelor, localizare.' },
+          { type: 'link-card', href: 'guide-teacher.html', title: 'Ghid pentru profesori', description: 'Cum să utilizezi manualul la lecție: lucrul cu modele 3D, schimbarea limbilor, idei de discuție.' },
+          { type: 'link-card', href: 'guide-student.html', title: 'Ghid pentru elevi', description: 'Cum să lucrezi independent cu manualul: navigare, modele 3D, formule, întrebări de autoevaluare.' }
+        ]
+      },
+      en: {
+        title: 'Open 3D Textbooks',
+        blocks: [
+          { type: 'note', text: 'This is a demonstration concept project. The names of organisations and the collaboration scenario are used as an illustration of a possible model and do not imply the existence of a real partnership or official programme.' },
+          { type: 'heading', text: 'The project idea' },
+          { type: 'text', text: 'A group of secondary schools collaborates on creating and using open interactive textbooks: text, 3D molecule models and chemical formulas — in plain HTML/CSS/JS, with no proprietary formats or specialist software.' },
+          { type: 'heading', text: 'Scenario participants' },
+          { type: 'list', items: [
+            'Group of schools — authors and testers of textbook content',
+            'Ministry of Education — hypothetical methodological supervisor and standards reference',
+            'Tekwill Academy — hypothetical partner for digital competencies and mentoring of school development teams'
+          ] },
+          { type: 'heading', text: 'Demo textbook' },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Chemistry. Grade 10', description: 'An interactive textbook with 3D molecule models and chemical formulas — chapter 1 (hydrocarbons) and chapter 2 (alcohols). Available in three languages: RU / RO / EN.' },
+          { type: 'heading', text: 'Guides' },
+          { type: 'link-card', href: 'guide-technical.html', title: 'Technical guide', description: 'How to create and edit textbooks: architecture, block types, adding chapters, localisation.' },
+          { type: 'link-card', href: 'guide-teacher.html', title: "Teacher's guide", description: 'How to use the textbook in class: working with 3D models, switching languages, discussion ideas.' },
+          { type: 'link-card', href: 'guide-student.html', title: "Student's guide", description: 'How to work with the textbook independently: navigation, 3D models, formulas, self-check questions.' }
+        ]
+      }
+    };
+
+    var lang = SiteI18n.getLang();
+    SiteCore.renderPage(PAGE_CONTENT[lang] || PAGE_CONTENT[SiteI18n.DEFAULT_LANG], {
+      root: document.getElementById('page-root'),
+      lang: lang,
+      currentPage: 'home'
+    });
+  </script>
+</body>
+</html>
