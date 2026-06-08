@@ -1,6 +1,7 @@
 (function (global) {
   var isNode = typeof module !== 'undefined' && module.exports;
   var Formula = isNode ? require('./formula.js') : global.Formula;
+  var I18n = isNode ? require('./i18n.js') : global.I18n;
 
   function escapeHtml(value) {
     return String(value)
@@ -36,10 +37,14 @@
     var flat = [];
     toc.chapters.forEach(function (chapter) {
       chapter.pages.forEach(function (page) {
-        flat.push({ dir: chapter.dir, file: page.file, title: page.title });
+        flat.push({ dir: chapter.dir, file: page.file, titles: page.titles });
       });
     });
     return flat;
+  }
+
+  function localizedTitle(titles, lang) {
+    return titles[lang] || titles[I18n.DEFAULT_LANG];
   }
 
   function computeNav(toc, currentDir, currentFile) {
@@ -61,29 +66,34 @@
     return fromDir === item.dir ? item.file : '../' + item.dir + '/' + item.file;
   }
 
-  function renderNav(currentDir, nav) {
+  function renderNav(currentDir, nav, lang) {
     var prev = nav.prev
-      ? '<a class="nav-link nav-prev" href="' + relativeLink(currentDir, nav.prev) + '">&larr; ' + escapeHtml(nav.prev.title) + '</a>'
+      ? '<a class="nav-link nav-prev" href="' + relativeLink(currentDir, nav.prev) + '">&larr; ' + escapeHtml(localizedTitle(nav.prev.titles, lang)) + '</a>'
       : '<span></span>';
     var next = nav.next
-      ? '<a class="nav-link nav-next" href="' + relativeLink(currentDir, nav.next) + '">' + escapeHtml(nav.next.title) + ' &rarr;</a>'
+      ? '<a class="nav-link nav-next" href="' + relativeLink(currentDir, nav.next) + '">' + escapeHtml(localizedTitle(nav.next.titles, lang)) + ' &rarr;</a>'
       : '<span></span>';
     return '<nav class="book-nav">' + prev +
-      '<a class="nav-link nav-toc" href="../index.html">Оглавление</a>' + next + '</nav>';
+      '<a class="nav-link nav-toc" href="../index.html">' + escapeHtml(I18n.t('toc', lang)) + '</a>' + next + '</nav>';
   }
 
   function renderPage(pageData, context) {
     var root = context.root;
     var nav = computeNav(context.toc, context.currentDir, context.currentFile);
+    var lang = context.lang || I18n.DEFAULT_LANG;
 
-    document.title = pageData.title + ' — Химия 10 класс';
+    document.title = pageData.title + ' ' + I18n.t('titleSuffix', lang);
     root.innerHTML =
-      '<h1 class="book-title">' + escapeHtml(pageData.title) + '</h1>' +
+      '<div class="book-header"><h1 class="book-title">' + escapeHtml(pageData.title) + '</h1>' +
+      I18n.renderSwitcher(lang) + '</div>' +
       pageData.blocks.map(blockToHtml).join('\n') +
-      renderNav(context.currentDir, nav);
+      renderNav(context.currentDir, nav, lang);
+
+    I18n.bindSwitcher(root);
 
     var molecules = context.molecules || {};
     var MoleculeViewer = context.MoleculeViewer;
+    var unavailableMessage = I18n.t('moleculeViewerUnavailable', lang);
     var boxes = root.querySelectorAll('[data-molecule-key]');
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
@@ -91,9 +101,9 @@
       var data = molecules[key];
       var viewport = box.querySelector('.molecule-viewport');
       if (data && MoleculeViewer && viewport) {
-        MoleculeViewer.mount(viewport, data);
+        MoleculeViewer.mount(viewport, data, { unavailableMessage: unavailableMessage });
       } else if (viewport) {
-        viewport.textContent = 'Не удалось загрузить 3D-модель «' + key + '»';
+        viewport.textContent = I18n.t('moleculeLoadError', lang, { key: key });
       }
     }
   }

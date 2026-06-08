@@ -3,19 +3,54 @@
     chapters: [
       {
         dir: 'chapter-1-hydrocarbons',
-        title: 'Глава 1. Углеводороды',
+        titles: {
+          ru: 'Глава 1. Углеводороды',
+          ro: 'Capitolul 1. Hidrocarburi',
+          en: 'Chapter 1. Hydrocarbons'
+        },
         pages: [
-          { file: 'page-1-intro.html', title: 'Классификация углеводородов' },
-          { file: 'page-2-methane.html', title: 'Метан' },
-          { file: 'page-3-ethylene-benzene.html', title: 'Этилен и бензол' }
+          {
+            file: 'page-1-intro.html',
+            titles: {
+              ru: 'Классификация углеводородов',
+              ro: 'Clasificarea hidrocarburilor',
+              en: 'Classification of hydrocarbons'
+            }
+          },
+          {
+            file: 'page-2-methane.html',
+            titles: { ru: 'Метан', ro: 'Metan', en: 'Methane' }
+          },
+          {
+            file: 'page-3-ethylene-benzene.html',
+            titles: {
+              ru: 'Этилен и бензол',
+              ro: 'Etilenă și benzen',
+              en: 'Ethylene and benzene'
+            }
+          }
         ]
       },
       {
         dir: 'chapter-2-alcohols',
-        title: 'Глава 2. Спирты',
+        titles: {
+          ru: 'Глава 2. Спирты',
+          ro: 'Capitolul 2. Alcooli',
+          en: 'Chapter 2. Alcohols'
+        },
         pages: [
-          { file: 'page-1-intro.html', title: 'Функциональная группа –OH' },
-          { file: 'page-2-ethanol.html', title: 'Этанол' }
+          {
+            file: 'page-1-intro.html',
+            titles: {
+              ru: 'Функциональная группа –OH',
+              ro: 'Grupa funcțională –OH',
+              en: 'The –OH functional group'
+            }
+          },
+          {
+            file: 'page-2-ethanol.html',
+            titles: { ru: 'Этанол', ro: 'Etanol', en: 'Ethanol' }
+          }
         ]
       }
     ]

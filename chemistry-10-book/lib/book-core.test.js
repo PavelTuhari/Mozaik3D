@@ -46,6 +46,11 @@ test('computeNav has no previous page on the first page of the book', () => {
   assert.strictEqual(nav.next.file, 'page-2-methane.html');
 });
 
+test('computeNav exposes localized titles for neighbouring pages', () => {
+  const nav = BookCore.computeNav(BookToc, 'chapter-1-hydrocarbons', 'page-1-intro.html');
+  assert.deepStrictEqual(nav.next.titles, { ru: 'Метан', ro: 'Metan', en: 'Methane' });
+});
+
 test('computeNav crosses a chapter boundary', () => {
   const nav = BookCore.computeNav(BookToc, 'chapter-1-hydrocarbons', 'page-3-ethylene-benzene.html');
   assert.strictEqual(nav.next.dir, 'chapter-2-alcohols');
