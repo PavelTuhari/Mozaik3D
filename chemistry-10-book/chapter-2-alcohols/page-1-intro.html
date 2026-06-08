@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="../lib/formula.js"></script>
   <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/i18n.js"></script>
   <script src="../lib/book-core.js"></script>
   <script src="../lib/toc.js"></script>
   <script src="data/molecules.js"></script>
@@ -16,8 +17,8 @@
 <body>
   <main id="page-root" class="book-page"></main>
   <script>
-    function getPageData() {
-      return {
+    var PAGE_CONTENT = {
+      ru: {
         title: 'Функциональная группа –OH',
         blocks: [
           { type: 'heading', text: 'Что такое спирты' },
@@ -30,16 +31,50 @@
           ] },
           { type: 'text', text: 'Дальше мы подробно рассмотрим простейший предельный одноатомный спирт — этанол — и посмотрим, как расположена в его молекуле гидроксильная группа.' }
         ]
-      };
+      },
+      ro: {
+        title: 'Grupa funcțională –OH',
+        blocks: [
+          { type: 'heading', text: 'Ce sunt alcoolii' },
+          { type: 'text', text: 'Alcoolii sunt compuși organici în ale căror molecule unul sau mai mulți atomi de hidrogen ai unei hidrocarburi sunt înlocuiți cu o grupă hidroxil –OH. Tocmai această grupă determină proprietățile chimice caracteristice ale alcoolilor și se numește grupă funcțională.' },
+          { type: 'heading', text: 'Clasificare' },
+          { type: 'list', items: [
+            'După numărul de grupe –OH: monohidroxilici (o singură grupă) și polihidroxilici (mai multe grupe, de exemplu etilenglicolul și glicerina)',
+            'După tipul atomului de carbon legat de grupa –OH: alcooli primari, secundari și terțiari',
+            'După structura radicalului hidrocarbonat: alcooli saturați, nesaturați și aromatici'
+          ] },
+          { type: 'text', text: 'În continuare vom analiza în detaliu cel mai simplu alcool monohidroxilic saturat — etanolul — și vom vedea cum este amplasată în molecula sa grupa hidroxil.' }
+        ]
+      },
+      en: {
+        title: 'The –OH functional group',
+        blocks: [
+          { type: 'heading', text: 'What alcohols are' },
+          { type: 'text', text: 'Alcohols are organic compounds in whose molecules one or more hydrogen atoms of a hydrocarbon are replaced by a hydroxyl group, –OH. It is this group that determines the characteristic chemical properties of alcohols, and it is called the functional group.' },
+          { type: 'heading', text: 'Classification' },
+          { type: 'list', items: [
+            'By the number of –OH groups: monohydric (one group) and polyhydric (several groups, for example ethylene glycol and glycerol)',
+            'By the type of carbon atom bonded to the –OH group: primary, secondary and tertiary alcohols',
+            'By the structure of the hydrocarbon radical: saturated, unsaturated and aromatic alcohols'
+          ] },
+          { type: 'text', text: 'Next we will take a detailed look at the simplest saturated monohydric alcohol — ethanol — and see how the hydroxyl group is positioned within its molecule.' }
+        ]
+      }
+    };
+
+    function getPageData(lang) {
+      return PAGE_CONTENT[lang] || PAGE_CONTENT[I18n.DEFAULT_LANG];
     }
 
-    BookCore.renderPage(getPageData(), {
+    var lang = I18n.getLang();
+    BookCore.renderPage(getPageData(lang), {
       root: document.getElementById('page-root'),
       toc: BookToc,
       currentDir: 'chapter-2-alcohols',
       currentFile: 'page-1-intro.html',
       molecules: ChapterMolecules,
-      MoleculeViewer: window.MoleculeViewer
+      MoleculeViewer: window.MoleculeViewer,
+      lang: lang
     });
   </script>
 </body>

@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="../lib/formula.js"></script>
   <script src="../lib/molecule-viewer.js"></script>
+  <script src="../lib/i18n.js"></script>
   <script src="../lib/book-core.js"></script>
   <script src="../lib/toc.js"></script>
   <script src="data/molecules.js"></script>
@@ -16,33 +17,65 @@
 <body>
   <main id="page-root" class="book-page"></main>
   <script>
-    function getPageData() {
-      return {
+    var STRUCTURAL_FORMULA_SPEC = { segments: [
+      { text: 'CH', sub: '3' },
+      { text: '-CH' },
+      { text: '', sub: '2' },
+      { text: '-OH' }
+    ] };
+
+    var PAGE_CONTENT = {
+      ru: {
         title: 'Этанол',
         blocks: [
           { type: 'heading', text: 'Строение молекулы этанола' },
           { type: 'text', text: 'Этанол (этиловый спирт) — простейший представитель предельных одноатомных спиртов. Его молекула состоит из углеводородного радикала –C2H5 и гидроксильной группы –OH, связанной с атомом углерода одинарной связью.' },
           { type: 'formula', label: 'Молекулярная формула', spec: 'C2H6O' },
-          { type: 'formula', label: 'Структурная формула', spec: { segments: [
-            { text: 'CH', sub: '3' },
-            { text: '-CH' },
-            { text: '', sub: '2' },
-            { text: '-OH' }
-          ] } },
+          { type: 'formula', label: 'Структурная формула', spec: STRUCTURAL_FORMULA_SPEC },
           { type: 'molecule', key: 'ethanol', caption: 'Молекула этанола: гидроксильная группа –OH на конце углеродной цепи' },
           { type: 'heading', text: 'Свойства, связанные с группой –OH' },
           { type: 'text', text: 'Атом кислорода в группе –OH оттягивает на себя электронную плотность связи O–H, что делает эту связь полярной. Благодаря этому молекулы этанола образуют водородные связи друг с другом и с молекулами воды — этим объясняется его неограниченная растворимость в воде и сравнительно высокая температура кипения для столь небольшой молекулы.' }
         ]
-      };
+      },
+      ro: {
+        title: 'Etanol',
+        blocks: [
+          { type: 'heading', text: 'Structura moleculei de etanol' },
+          { type: 'text', text: 'Etanolul (alcoolul etilic) este cel mai simplu reprezentant al alcoolilor monohidroxilici saturați. Molecula sa este formată dintr-un radical hidrocarbonat –C2H5 și o grupă hidroxil –OH, legată de atomul de carbon printr-o legătură simplă.' },
+          { type: 'formula', label: 'Formula moleculară', spec: 'C2H6O' },
+          { type: 'formula', label: 'Formula structurală', spec: STRUCTURAL_FORMULA_SPEC },
+          { type: 'molecule', key: 'ethanol', caption: 'Molecula de etanol: grupa hidroxil –OH la capătul lanțului de carbon' },
+          { type: 'heading', text: 'Proprietăți legate de grupa –OH' },
+          { type: 'text', text: 'Atomul de oxigen din grupa –OH atrage spre sine densitatea electronică a legăturii O–H, ceea ce face ca această legătură să fie polară. Datorită acestui fapt, moleculele de etanol formează legături de hidrogen atât între ele, cât și cu moleculele de apă — acest lucru explică solubilitatea sa nelimitată în apă și temperatura de fierbere relativ ridicată pentru o moleculă atât de mică.' }
+        ]
+      },
+      en: {
+        title: 'Ethanol',
+        blocks: [
+          { type: 'heading', text: 'The structure of the ethanol molecule' },
+          { type: 'text', text: 'Ethanol (ethyl alcohol) is the simplest representative of the saturated monohydric alcohols. Its molecule consists of a hydrocarbon radical, –C2H5, and a hydroxyl group, –OH, joined to the carbon atom by a single bond.' },
+          { type: 'formula', label: 'Molecular formula', spec: 'C2H6O' },
+          { type: 'formula', label: 'Structural formula', spec: STRUCTURAL_FORMULA_SPEC },
+          { type: 'molecule', key: 'ethanol', caption: 'An ethanol molecule: the hydroxyl group –OH at the end of the carbon chain' },
+          { type: 'heading', text: 'Properties related to the –OH group' },
+          { type: 'text', text: 'The oxygen atom in the –OH group draws the electron density of the O–H bond toward itself, which makes that bond polar. Because of this, ethanol molecules form hydrogen bonds both with each other and with water molecules — which explains its unlimited solubility in water and its comparatively high boiling point for such a small molecule.' }
+        ]
+      }
+    };
+
+    function getPageData(lang) {
+      return PAGE_CONTENT[lang] || PAGE_CONTENT[I18n.DEFAULT_LANG];
     }
 
-    BookCore.renderPage(getPageData(), {
+    var lang = I18n.getLang();
+    BookCore.renderPage(getPageData(lang), {
       root: document.getElementById('page-root'),
       toc: BookToc,
       currentDir: 'chapter-2-alcohols',
       currentFile: 'page-2-ethanol.html',
       molecules: ChapterMolecules,
-      MoleculeViewer: window.MoleculeViewer
+      MoleculeViewer: window.MoleculeViewer,
+      lang: lang
     });
   </script>
 </body>
