@@ -82,11 +82,14 @@ project-site/
 - `SiteI18n.STORAGE_KEY = 'school-site-lang'`
 - `SiteI18n.getLang()/setLang(code)` — чтение/запись языка в `localStorage`,
   `setLang` вызывает `location.reload()`
-- `SiteI18n.t(key, lang)` — поиск строки интерфейса в словаре `STRINGS`
-  (содержит общие подписи: «Главная»/«Acasă»/«Home», «Открыть учебник» /
-  «Deschide manualul» / «Open the textbook», «Назад на главную» /
-  «Înapoi la pagina principală» / «Back to home», суффикс заголовка вкладки,
-  и краткий текст дисклеймера для подвала)
+- `SiteI18n.t(key, lang)` — поиск строки интерфейса в словаре `STRINGS`,
+  который содержит ровно два ключа: `titleSuffix` (суффикс заголовка вкладки,
+  например «— Открытые 3D-учебники» / «— Manuale 3D deschise» /
+  «— Open 3D Textbooks») и `disclaimerShort` (краткий текст дисклеймера для
+  подвала). Подписи пунктов навигации в `STRINGS` не дублируются — они хранятся
+  один раз в таблице `SITE_PAGES` (поле `titles`, по образцу `BookToc`,
+  см. ниже), а текст карточек-ссылок целиком определяется в `PAGE_CONTENT`
+  каждой страницы — так контент остаётся редактируемым в одном месте.
 - `SiteI18n.renderSwitcher(lang)` / `SiteI18n.bindSwitcher(root)` — идентичны
   по поведению `I18n.renderSwitcher/bindSwitcher` из книги (та же разметка и
   CSS-классы `lang-switcher`/`lang-link`/`lang-active`/`lang-sep`, чтобы
