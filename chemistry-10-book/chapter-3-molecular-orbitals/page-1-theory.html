@@ -11,6 +11,7 @@
   <script src="../lib/book-core.js"></script>
   <script src="../lib/glb-viewer.js"></script>
   <script src="../lib/toc.js"></script>
+  <script src="data/models.js"></script>
 </head>
 <body>
   <main id="page-root" class="book-page"></main>
@@ -64,7 +65,7 @@
           { type: 'text', text: 'При перекрывании атомных орбиталей образуются пары МО: связывающая (с пониженной энергией) и разрыхляющая (с повышенной). Электроны на связывающей орбитали удерживают атомы вместе; электроны на разрыхляющей — ослабляют связь.' },
           {
             type: 'glb',
-            url: 'models/molecular_orbital_theory.glb',
+            url: (typeof ChapterModels !== 'undefined' && ChapterModels['molecular_orbital_theory']) || 'models/molecular_orbital_theory.glb',
             title: 'Молекулярные орбитали — интерактивная 3D-модель',
             description: 'Вращайте модель, чтобы увидеть форму связывающей и разрыхляющей орбиталей.',
             buttonLabel: '▶ Открыть 3D-модель',
@@ -85,7 +86,7 @@
           { type: 'text', text: 'Prin suprapunerea orbitalelor atomice se formează perechi de OM: una legatoare (cu energie mai scăzută) și una antilegătoare (cu energie mai mare). Electronii de pe orbitala legatoare țin atomii împreună; cei de pe orbitala antilegătoare slăbesc legătura.' },
           {
             type: 'glb',
-            url: 'models/molecular_orbital_theory.glb',
+            url: (typeof ChapterModels !== 'undefined' && ChapterModels['molecular_orbital_theory']) || 'models/molecular_orbital_theory.glb',
             title: 'Orbitale moleculare — model 3D interactiv',
             description: 'Rotiți modelul pentru a vedea forma orbitalelor legatoare și antilegătoare.',
             buttonLabel: '▶ Deschide modelul 3D',
@@ -106,7 +107,7 @@
           { type: 'text', text: 'When atomic orbitals overlap they form pairs of MOs: a bonding orbital (lower energy) and an antibonding orbital (higher energy). Electrons in the bonding orbital hold the atoms together; electrons in the antibonding orbital weaken the bond.' },
           {
             type: 'glb',
-            url: 'models/molecular_orbital_theory.glb',
+            url: (typeof ChapterModels !== 'undefined' && ChapterModels['molecular_orbital_theory']) || 'models/molecular_orbital_theory.glb',
             title: 'Molecular orbitals — interactive 3D model',
             description: 'Rotate the model to explore the shape of the bonding and antibonding orbitals.',
             buttonLabel: '▶ Open 3D model',

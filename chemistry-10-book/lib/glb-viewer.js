@@ -86,6 +86,31 @@
     global.document.head.appendChild(el);
   }
 
+  // Decode a base64 data URI to an ArrayBuffer without XHR
+  function dataUriToBuffer(dataUri) {
+    var base64 = dataUri.indexOf(',') !== -1 ? dataUri.split(',')[1] : dataUri;
+    var binaryStr = atob(base64);
+    var bytes = new Uint8Array(binaryStr.length);
+    for (var i = 0; i < binaryStr.length; i++) {
+      bytes[i] = binaryStr.charCodeAt(i);
+    }
+    return bytes.buffer;
+  }
+
+  function loadGlb(loader, url, onLoad, onError) {
+    if (url.indexOf('data:') === 0) {
+      // data URI: decode inline — no XHR, works on file:// protocol
+      try {
+        var buffer = dataUriToBuffer(url);
+        loader.parse(buffer, '', onLoad, onError);
+      } catch (e) {
+        onError(e);
+      }
+    } else {
+      loader.load(url, onLoad, undefined, onError);
+    }
+  }
+
   function ensureGltfLoader(callback, onError) {
     if (typeof THREE === 'undefined') { onError('no-three'); return; }
     if (typeof THREE.GLTFLoader !== 'undefined') { callback(); return; }
@@ -241,7 +266,7 @@
       cleanups.push(function () { if (frameId) cancelAnimationFrame(frameId); });
 
       var gltfLoader = new THREE.GLTFLoader();
-      gltfLoader.load(url, function (gltf) {
+      loadGlb(gltfLoader, url, function (gltf) {
         glbGroup.add(gltf.scene);
 
         // Auto-fit camera to model bounding box
