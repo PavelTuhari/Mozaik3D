@@ -28,6 +28,21 @@
         return '<div class="molecule-box" data-molecule-key="' + escapeHtml(block.key) + '">' +
           '<p class="molecule-caption">' + escapeHtml(block.caption || '') + '</p>' +
           '<div class="molecule-viewport"></div></div>';
+      case 'glb': {
+        var annotJson = JSON.stringify(block.annotations || [])
+          .replace(/<\/script/gi, '<\\/script');
+        return '<div class="glb-slot"' +
+          ' data-glb-url="' + escapeHtml(block.url) + '"' +
+          ' data-glb-title="' + escapeHtml(block.title || '') + '">' +
+          '<script type="application/json" class="glb-annotations-data">' +
+          annotJson + '<\/script>' +
+          '<div class="glb-slot-info">' +
+          '<div class="glb-slot-title">' + escapeHtml(block.title || '') + '</div>' +
+          (block.description ? '<div class="glb-slot-desc">' + escapeHtml(block.description) + '</div>' : '') +
+          '</div>' +
+          '<button class="glb-open-btn">' + escapeHtml(block.buttonLabel) + '</button>' +
+          '</div>';
+      }
       default:
         throw new TypeError('blockToHtml: unknown block type "' + block.type + '"');
     }
@@ -91,6 +106,10 @@
       renderNav(context.currentDir, nav, lang);
 
     I18n.bindSwitcher(root);
+
+    if (!isNode && typeof global.GlbViewer !== 'undefined') {
+      global.GlbViewer.initAll(root, lang);
+    }
 
     var molecules = context.molecules || {};
     var MoleculeViewer = context.MoleculeViewer;

@@ -52,6 +52,24 @@
             titles: { ru: 'Этанол', ro: 'Etanol', en: 'Ethanol' }
           }
         ]
+      },
+      {
+        dir: 'chapter-3-molecular-orbitals',
+        titles: {
+          ru: 'Глава 3. Молекулярные орбитали',
+          ro: 'Capitolul 3. Orbitale moleculare',
+          en: 'Chapter 3. Molecular Orbitals'
+        },
+        pages: [
+          {
+            file: 'page-1-theory.html',
+            titles: {
+              ru: 'Теория молекулярных орбиталей',
+              ro: 'Teoria orbitalelor moleculare',
+              en: 'Molecular orbital theory'
+            }
+          }
+        ]
       }
     ]
   };

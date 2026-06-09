@@ -36,6 +36,23 @@ test('blockToHtml renders a molecule placeholder carrying the data key', () => {
   assert.match(html, /Метан/);
 });
 
+test('blockToHtml renders a glb block with url, title, button label and annotations data', () => {
+  const html = BookCore.blockToHtml({
+    type: 'glb',
+    url: 'models/mol.glb',
+    title: 'Молекулярные орбитали',
+    buttonLabel: 'Открыть 3D',
+    description: 'Интерактивная 3D-модель',
+    annotations: [{ id: 's1', position: { x: 0, y: 1, z: 0 }, labels: { ru: 'σ', ro: 'σ', en: 'σ' } }]
+  });
+  assert.match(html, /class="glb-slot"/);
+  assert.match(html, /data-glb-url="models\/mol\.glb"/);
+  assert.match(html, /data-glb-title="Молекулярные орбитали"/);
+  assert.match(html, /class="glb-annotations-data"/);
+  assert.match(html, /Открыть 3D/);
+  assert.match(html, /class="glb-open-btn"/);
+});
+
 test('blockToHtml throws for an unknown block type', () => {
   assert.throws(() => BookCore.blockToHtml({ type: 'video' }), TypeError);
 });
@@ -58,9 +75,9 @@ test('computeNav crosses a chapter boundary', () => {
 });
 
 test('computeNav has no next page on the last page of the book', () => {
-  const nav = BookCore.computeNav(BookToc, 'chapter-2-alcohols', 'page-2-ethanol.html');
+  const nav = BookCore.computeNav(BookToc, 'chapter-3-molecular-orbitals', 'page-1-theory.html');
   assert.strictEqual(nav.next, null);
-  assert.strictEqual(nav.prev.file, 'page-1-intro.html');
+  assert.strictEqual(nav.prev.file, 'page-2-ethanol.html');
 });
 
 test('computeNav throws for a page absent from the table of contents', () => {

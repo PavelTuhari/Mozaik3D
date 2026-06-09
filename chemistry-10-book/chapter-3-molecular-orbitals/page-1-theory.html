@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теория молекулярных орбиталей — Химия 10 класс</title>
+  <link rel="stylesheet" href="../lib/book-style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="../lib/book-core.js"></script>
+  <script src="../lib/glb-viewer.js"></script>
+  <script src="../lib/toc.js"></script>
+</head>
+<body>
+  <main id="page-root" class="book-page"></main>
+  <script>
+    var ANNOTATIONS = [
+      {
+        id: 'sigma-bonding',
+        position: { x: 0, y: -1.2, z: 0 },
+        labels: {
+          ru: 'Связывающая орбиталь σ',
+          ro: 'Orbitala σ legatoare',
+          en: 'Bonding σ orbital'
+        }
+      },
+      {
+        id: 'sigma-star',
+        position: { x: 0, y: 1.4, z: 0 },
+        labels: {
+          ru: 'Разрыхляющая орбиталь σ*',
+          ro: 'Orbitala σ* antilegătoare',
+          en: 'Antibonding σ* orbital'
+        }
+      },
+      {
+        id: 'node',
+        position: { x: 0, y: 0, z: 0.8 },
+        labels: {
+          ru: 'Узловая плоскость (нулевая плотность)',
+          ro: 'Plan nodal (densitate zero)',
+          en: 'Nodal plane (zero electron density)'
+        }
+      },
+      {
+        id: 'homo',
+        position: { x: 1.1, y: -0.4, z: 0 },
+        labels: {
+          ru: 'ВЗМО — высшая занятая орбиталь',
+          ro: 'HOMO — orbitala moleculară ocupată superioară',
+          en: 'HOMO — highest occupied molecular orbital'
+        }
+      }
+    ];
+
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Теория молекулярных орбиталей',
+        blocks: [
+          { type: 'heading', text: 'Что такое молекулярная орбиталь?' },
+          { type: 'text', text: 'Молекулярная орбиталь (МО) — область пространства, где наиболее вероятно нахождение электрона в молекуле. В отличие от атомной орбитали, МО принадлежит всей молекуле, а не отдельному атому.' },
+          { type: 'heading', text: 'Связывающие и разрыхляющие орбитали' },
+          { type: 'text', text: 'При перекрывании атомных орбиталей образуются пары МО: связывающая (с пониженной энергией) и разрыхляющая (с повышенной). Электроны на связывающей орбитали удерживают атомы вместе; электроны на разрыхляющей — ослабляют связь.' },
+          {
+            type: 'glb',
+            url: 'models/molecular_orbital_theory.glb',
+            title: 'Молекулярные орбитали — интерактивная 3D-модель',
+            description: 'Вращайте модель, чтобы увидеть форму связывающей и разрыхляющей орбиталей.',
+            buttonLabel: '▶ Открыть 3D-модель',
+            annotations: ANNOTATIONS
+          },
+          { type: 'heading', text: 'Порядок связи' },
+          { type: 'text', text: 'Порядок связи = (число электронов на связывающих МО − число на разрыхляющих) ÷ 2. Для молекулы H₂: 2 электрона на σ, 0 на σ* → порядок связи = 1.' },
+          { type: 'heading', text: 'ВЗМО и НСМО' },
+          { type: 'text', text: 'ВЗМО (высшая занятая МО) — орбиталь с наибольшей энергией, на которой есть электроны. НСМО (низшая свободная МО) — следующая по энергии пустая орбиталь. Разность их энергий определяет реакционную способность молекулы и цвет поглощаемого света.' }
+        ]
+      },
+      ro: {
+        title: 'Teoria orbitalelor moleculare',
+        blocks: [
+          { type: 'heading', text: 'Ce este o orbitală moleculară?' },
+          { type: 'text', text: 'Orbitala moleculară (OM) este o regiune din spațiu în care probabilitatea de a găsi un electron în moleculă este maximă. Spre deosebire de orbitala atomică, OM aparține întregii molecule, nu unui singur atom.' },
+          { type: 'heading', text: 'Orbitale legatoare și antilegătoare' },
+          { type: 'text', text: 'Prin suprapunerea orbitalelor atomice se formează perechi de OM: una legatoare (cu energie mai scăzută) și una antilegătoare (cu energie mai mare). Electronii de pe orbitala legatoare țin atomii împreună; cei de pe orbitala antilegătoare slăbesc legătura.' },
+          {
+            type: 'glb',
+            url: 'models/molecular_orbital_theory.glb',
+            title: 'Orbitale moleculare — model 3D interactiv',
+            description: 'Rotiți modelul pentru a vedea forma orbitalelor legatoare și antilegătoare.',
+            buttonLabel: '▶ Deschide modelul 3D',
+            annotations: ANNOTATIONS
+          },
+          { type: 'heading', text: 'Ordinul de legătură' },
+          { type: 'text', text: 'Ordinul de legătură = (numărul de electroni pe OM legatoare − numărul pe OM antilegătoare) ÷ 2. Pentru molecula H₂: 2 electroni pe σ, 0 pe σ* → ordinul de legătură = 1.' },
+          { type: 'heading', text: 'HOMO și LUMO' },
+          { type: 'text', text: 'HOMO (orbitala moleculară ocupată superioară) este orbitala cu cea mai mare energie care conține electroni. LUMO (orbitala moleculară neocupată inferioară) este prima orbitală goală ca energie. Diferența de energie dintre ele determină reactivitatea moleculei și culoarea luminii absorbite.' }
+        ]
+      },
+      en: {
+        title: 'Molecular orbital theory',
+        blocks: [
+          { type: 'heading', text: 'What is a molecular orbital?' },
+          { type: 'text', text: 'A molecular orbital (MO) is a region of space in which the probability of finding an electron in a molecule is greatest. Unlike an atomic orbital, an MO belongs to the entire molecule, not to a single atom.' },
+          { type: 'heading', text: 'Bonding and antibonding orbitals' },
+          { type: 'text', text: 'When atomic orbitals overlap they form pairs of MOs: a bonding orbital (lower energy) and an antibonding orbital (higher energy). Electrons in the bonding orbital hold the atoms together; electrons in the antibonding orbital weaken the bond.' },
+          {
+            type: 'glb',
+            url: 'models/molecular_orbital_theory.glb',
+            title: 'Molecular orbitals — interactive 3D model',
+            description: 'Rotate the model to explore the shape of the bonding and antibonding orbitals.',
+            buttonLabel: '▶ Open 3D model',
+            annotations: ANNOTATIONS
+          },
+          { type: 'heading', text: 'Bond order' },
+          { type: 'text', text: 'Bond order = (number of electrons in bonding MOs − number in antibonding MOs) ÷ 2. For H₂: 2 electrons in σ, 0 in σ* → bond order = 1.' },
+          { type: 'heading', text: 'HOMO and LUMO' },
+          { type: 'text', text: 'HOMO (highest occupied molecular orbital) is the highest-energy orbital that contains electrons. LUMO (lowest unoccupied molecular orbital) is the next empty orbital up in energy. The energy gap between them determines the molecule\'s reactivity and the colour of light it absorbs.' }
+        ]
+      }
+    };
+
+    function getPageData(lang) {
+      return PAGE_CONTENT[lang] || PAGE_CONTENT[I18n.DEFAULT_LANG];
+    }
+
+    var lang = I18n.getLang();
+    BookCore.renderPage(getPageData(lang), {
+      root: document.getElementById('page-root'),
+      toc: BookToc,
+      currentDir: 'chapter-3-molecular-orbitals',
+      currentFile: 'page-1-theory.html',
+      lang: lang
+    });
+  </script>
+</body>
+</html>
