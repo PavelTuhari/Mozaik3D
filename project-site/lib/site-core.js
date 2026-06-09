@@ -12,7 +12,8 @@
     { id: 'home',            file: 'index.html',           titles: { ru: 'Главная',                   ro: 'Acasă',                  en: 'Home'              } },
     { id: 'guide-technical', file: 'guide-technical.html', titles: { ru: 'Техническое руководство',    ro: 'Ghid tehnic',            en: 'Technical guide'   } },
     { id: 'guide-teacher',   file: 'guide-teacher.html',   titles: { ru: 'Руководство преподавателя',  ro: 'Ghid pentru profesori',  en: "Teacher's guide"   } },
-    { id: 'guide-student',   file: 'guide-student.html',   titles: { ru: 'Руководство школьника',      ro: 'Ghid pentru elevi',      en: "Student's guide"   } }
+    { id: 'guide-student',   file: 'guide-student.html',   titles: { ru: 'Руководство школьника',      ro: 'Ghid pentru elevi',      en: "Student's guide"   } },
+    { id: 'news',            file: 'news.html',            titles: { ru: 'Новости',                    ro: 'Noutăți',               en: 'News'              } }
   ];
 
   function escapeHtml(value) {

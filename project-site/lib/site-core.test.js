@@ -56,17 +56,18 @@ test('renderNav marks the current page as a non-link span with nav-current class
   assert.match(html, /<a class="nav-link" href="guide-technical\.html">Техническое руководство<\/a>/);
 });
 
-test('renderNav renders all four pages', () => {
+test('renderNav renders all five pages', () => {
   const html = SiteCore.renderNav('en', 'guide-teacher');
   assert.match(html, /Home/);
   assert.match(html, /Technical guide/);
   assert.match(html, /Teacher's guide/);
   assert.match(html, /Student's guide/);
+  assert.match(html, /News/);
 });
 
-test('SITE_PAGES lists four pages in the correct order', () => {
+test('SITE_PAGES lists five pages in the correct order', () => {
   const ids = SiteCore.SITE_PAGES.map((p) => p.id);
-  assert.deepStrictEqual(ids, ['home', 'guide-technical', 'guide-teacher', 'guide-student']);
+  assert.deepStrictEqual(ids, ['home', 'guide-technical', 'guide-teacher', 'guide-student', 'news']);
 });
 
 test('SITE_NAME provides localized site names', () => {

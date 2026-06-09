@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новости</title>
+  <link rel="stylesheet" href="lib/site-style.css">
+  <script src="lib/site-i18n.js"></script>
+  <script src="lib/site-core.js"></script>
+</head>
+<body>
+  <div id="page-root"></div>
+  <script>
+    var PAGE_CONTENT = {
+      ru: {
+        title: 'Новости',
+        blocks: [
+          { type: 'note', text: '9 июня 2026 · Демо-концепт: организации в сценарии — иллюстрация, не реальное партнёрство.' },
+          { type: 'heading', text: 'Запуск: открытый интерактивный учебник нового поколения' },
+          { type: 'text', text: 'Мы публикуем первую демонстрационную версию открытого школьного учебника по химии для 10 класса. Никаких PDF, никаких проприетарных форматов — только браузер. Весь проект развивается в открытом репозитории на GitHub и доступен в трёх языках: русском, румынском и английском.' },
+          { type: 'heading', text: 'Что умеет учебник' },
+          { type: 'list', items: [
+            'Интерактивные 3D-модели молекул на Three.js: вращение, масштаб, цветовая маркировка атомов (H, C, O, N) и химических связей',
+            'Произвольные 3D-объекты в формате GLB с ленивой загрузкой и аннотациями преподавателя',
+            'Химические формулы с правильными подстрочными и надстрочными индексами — без LaTeX и сторонних библиотек',
+            'Три языка одновременно — RU / RO / EN — с сохранением выбора в localStorage',
+            'Нулевая инфраструктура: учебник — это папка с файлами, открывается двойным щелчком без сервера и без сборки',
+            'Контент = данные: учитель редактирует только JSON-блоки внутри страницы — HTML-структуру трогать не нужно',
+            'Открытый код на GitHub: любая школа может скопировать, адаптировать и опубликовать через GitHub Pages бесплатно'
+          ] },
+          { type: 'heading', text: 'Новое: GLB-просмотрщик с аннотациями преподавателя' },
+          { type: 'text', text: 'Помимо встроенного просмотрщика молекул, добавлена библиотека glb-viewer.js для загрузки произвольных 3D-объектов в формате GLB. Первое применение — глава 3 «Молекулярные орбитали» с интерактивной моделью молекулярно-орбитальной теории.' },
+          { type: 'list', items: [
+            'Ленивая загрузка: GLB-файл не скачивается, пока читатель не нажмёт «Открыть 3D» — страница мгновенно открывается',
+            'Полноэкранное модальное окно с WebGL-рендерингом, OrbitControls и автоподгонкой камеры к границам модели',
+            'Аннотации преподавателя привязаны к 3D-координатам объекта: метки следуют за точками модели при вращении в каждом кадре',
+            'Многоязычные аннотации: подписи отображаются на активном языке книги (RU / RO / EN)',
+            'Переиспользуемая библиотека: достаточно одного блока типа glb в PAGE_CONTENT — всё остальное берёт на себя glb-viewer.js'
+          ] },
+          { type: 'heading', text: 'В чём инновация' },
+          { type: 'list', items: [
+            'Полный цикл без проприетарных инструментов: от авторства до публикации — один репозиторий на GitHub, никаких CMS и серверов',
+            'Коалиционная модель: несколько школ ведут один репозиторий совместно — одни пишут главы, другие переводят, третьи проверяют',
+            '3D прямо в браузере без плагинов, установки и регистрации — работает в Chrome, Firefox, Safari, Edge',
+            'Аннотации преподавателя как структурированные JSON-данные: легко переводить, обновлять и версионировать в git',
+            'Тексты хранятся как данные внутри JS-файлов — учитель с базовыми навыками редактирования может добавить главу или перевод за час'
+          ] },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Химия. 10 класс — открыть демо', description: 'Интерактивный учебник: 3D-молекулы, орбитали, химические формулы. Главы 1–3. RU / RO / EN.' },
+          { type: 'link-card', href: 'https://github.com/PavelTuhari/Mozaik3D', title: 'Репозиторий на GitHub', description: 'Исходный код, история изменений, открытые PR и полная документация проекта.' }
+        ]
+      },
+      ro: {
+        title: 'Noutăți',
+        blocks: [
+          { type: 'note', text: '9 iunie 2026 · Proiect-concept demonstrativ: organizațiile din scenariu sunt ilustrative, nu un parteneriat real.' },
+          { type: 'heading', text: 'Lansare: manual interactiv de nouă generație' },
+          { type: 'text', text: 'Publicăm prima versiune demonstrativă a unui manual școlar deschis de chimie pentru clasa a X-a. Fără PDF-uri, fără formate proprietare — doar browserul. Întregul proiect se dezvoltă într-un repository deschis pe GitHub și este disponibil în trei limbi: română, rusă și engleză.' },
+          { type: 'heading', text: 'Ce poate face manualul' },
+          { type: 'list', items: [
+            'Modele 3D interactive ale moleculelor cu Three.js: rotire, zoom, marcare prin culori a atomilor (H, C, O, N) și a legăturilor chimice',
+            'Obiecte 3D arbitrare în format GLB cu încărcare leneșă și adnotări ale profesorului',
+            'Formule chimice cu indici subscript și superscript corecți — fără LaTeX și fără biblioteci externe',
+            'Trei limbi simultan — RU / RO / EN — cu salvarea alegerii în localStorage',
+            'Infrastructură zero: manualul este un dosar cu fișiere, se deschide cu dublu-clic fără server și fără compilare',
+            'Conținut = date: profesorul editează doar blocurile JSON din pagină — structura HTML nu trebuie atinsă',
+            'Cod deschis pe GitHub: orice școală poate copia, adapta și publica prin GitHub Pages gratuit'
+          ] },
+          { type: 'heading', text: 'Nou: vizualizator GLB cu adnotări ale profesorului' },
+          { type: 'text', text: 'Pe lângă vizualizatorul integrat de molecule, a fost adăugată biblioteca glb-viewer.js pentru încărcarea obiectelor 3D arbitrare în format GLB. Prima aplicare — capitolul 3 „Orbitale moleculare" cu un model interactiv al teoriei orbitalelor moleculare.' },
+          { type: 'list', items: [
+            'Încărcare leneșă: fișierul GLB nu este descărcat până când cititorul nu apasă „Deschide 3D" — pagina se deschide instantaneu',
+            'Fereastră modală pe tot ecranul cu randare WebGL, OrbitControls și potrivire automată a camerei la limitele modelului',
+            'Adnotările profesorului sunt ancorate la coordonate 3D ale obiectului: etichetele urmăresc punctele modelului la rotire, cadru cu cadru',
+            'Adnotări multilingve: textele sunt afișate în limba activă a manualului (RU / RO / EN)',
+            'Bibliotecă reutilizabilă: un singur bloc de tip glb în PAGE_CONTENT este suficient — glb-viewer.js se ocupă de restul'
+          ] },
+          { type: 'heading', text: 'Care este inovația' },
+          { type: 'list', items: [
+            'Ciclu complet fără instrumente proprietare: de la autorizare la publicare — un singur repository pe GitHub, fără CMS-uri și servere',
+            'Model de coaliție: mai multe școli gestionează împreună un singur repository — unii scriu capitole, alții traduc, alții verifică',
+            '3D direct în browser fără plugin-uri, instalare sau înregistrare — funcționează în Chrome, Firefox, Safari, Edge',
+            'Adnotările profesorului ca date JSON structurate: ușor de tradus, actualizat și versionat în git',
+            'Textele sunt stocate ca date în fișiere JS — un profesor cu competențe de bază de editare poate adăuga un capitol sau o traducere într-o oră'
+          ] },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Chimie. Clasa a X-a — deschide demo', description: 'Manual interactiv: molecule 3D, orbitale, formule chimice. Capitolele 1–3. RU / RO / EN.' },
+          { type: 'link-card', href: 'https://github.com/PavelTuhari/Mozaik3D', title: 'Repository pe GitHub', description: 'Cod sursă, istoricul modificărilor, PR-uri deschise și documentația completă a proiectului.' }
+        ]
+      },
+      en: {
+        title: 'News',
+        blocks: [
+          { type: 'note', text: '9 June 2026 · Demo concept project: the organisations in this scenario are illustrative, not a real partnership.' },
+          { type: 'heading', text: 'Launch: next-generation open interactive textbook' },
+          { type: 'text', text: 'We are publishing the first demo release of an open school chemistry textbook for grade 10. No PDFs, no proprietary formats — just a browser. The entire project is developed in an open repository on GitHub and is available in three languages: Russian, Romanian and English.' },
+          { type: 'heading', text: 'What the textbook can do' },
+          { type: 'list', items: [
+            'Interactive 3D molecule models with Three.js: rotation, zoom, colour-coded atoms (H, C, O, N) and chemical bonds',
+            'Arbitrary 3D objects in GLB format with lazy loading and teacher annotations',
+            'Chemical formulas with correct subscript and superscript indices — no LaTeX, no external libraries',
+            'Three languages simultaneously — RU / RO / EN — with the choice saved in localStorage',
+            'Zero infrastructure: the textbook is a folder of files, opens with a double-click — no server, no build step',
+            'Content = data: the teacher edits only the JSON blocks inside the page — the HTML structure is never touched',
+            'Open source on GitHub: any school can fork, adapt and publish for free via GitHub Pages'
+          ] },
+          { type: 'heading', text: 'New: GLB viewer with teacher annotations' },
+          { type: 'text', text: 'Alongside the built-in molecule viewer, we have added glb-viewer.js — a library for loading arbitrary 3D objects in GLB format. First use: Chapter 3 "Molecular Orbitals" with an interactive molecular orbital theory model.' },
+          { type: 'list', items: [
+            'Lazy loading: the GLB file is not downloaded until the reader clicks "Open 3D" — the page opens instantly',
+            'Full-screen modal with WebGL rendering, OrbitControls and automatic camera fitting to the model bounds',
+            'Teacher annotations are anchored to 3D coordinates of the object: labels follow the model\'s points during rotation, frame by frame',
+            'Multilingual annotations: labels are displayed in the active language of the book (RU / RO / EN)',
+            'Reusable library: a single block of type glb in PAGE_CONTENT is all that is needed — glb-viewer.js handles the rest'
+          ] },
+          { type: 'heading', text: 'What makes it innovative' },
+          { type: 'list', items: [
+            'Complete cycle without proprietary tools: from authoring to publishing — one repository on GitHub, no CMS, no servers',
+            'Coalition model: multiple schools manage a single repository together — some write chapters, others translate, others review',
+            '3D directly in the browser without plugins, installation or registration — works in Chrome, Firefox, Safari, Edge',
+            'Teacher annotations as structured JSON data: easy to translate, update and version-control in git',
+            'All text stored as data inside JS files — a teacher with basic editing skills can add a chapter or translation in an hour'
+          ] },
+          { type: 'link-card', href: '../chemistry-10-book/index.html', title: 'Chemistry. Grade 10 — open demo', description: 'Interactive textbook: 3D molecules, orbitals, chemical formulas. Chapters 1–3. RU / RO / EN.' },
+          { type: 'link-card', href: 'https://github.com/PavelTuhari/Mozaik3D', title: 'Repository on GitHub', description: 'Source code, commit history, open PRs and full project documentation.' }
+        ]
+      }
+    };
+
+    var lang = SiteI18n.getLang();
+    SiteCore.renderPage(PAGE_CONTENT[lang] || PAGE_CONTENT[SiteI18n.DEFAULT_LANG], {
+      root: document.getElementById('page-root'),
+      lang: lang,
+      currentPage: 'news'
+    });
+  </script>
+</body>
+</html>
